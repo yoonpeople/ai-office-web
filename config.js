@@ -10,6 +10,6 @@
       이 파일은 공개 인터넷에 그대로 노출됩니다. 비밀값은 Render 환경변수에만 둡니다.
    ========================================================================== */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
-  RELAY_BASE_URL: "https://ai-office-relay.onrender.com",
+  GOOGLE_CLIENT_ID: "259645721547-hb5qc13ecvma532ud7r97ds8qdtuh1mg.apps.googleusercontent.com",
+  RELAY_BASE_URL: "https://ai-office-relay-9dyo.onrender.com",
 };
