@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 비서실 · 윤지섭</title>
+    <meta name="description" content="웹 대시보드 · 메타 뮤즈 · 피클 AI가 같은 대화방에서 말하고, 뮤즈 ↔ 피클이 자동 회의를 하는 AI 비서실" />
+    <meta name="theme-color" content="#191B22" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- 로그인 게이트 -->
+    <div class="gate" id="gate">
+      <div class="gate-card">
+        <span class="gate-mark" aria-hidden="true">🏢</span>
+        <h1 class="gate-title">AI 비서실</h1>
+        <p class="gate-sub">웹 대시보드 · 메타 뮤즈 · 피클 AI가<br />같은 대화방에서 이야기해요.</p>
+        <div class="gsi" id="gsi-button"></div>
+        <p class="gate-error" id="gate-error" role="alert" hidden></p>
+        <p class="gate-note">허용된 Google 계정으로만 들어올 수 있어요.<br />세션 토큰은 이 탭(sessionStorage)에만 24시간 보관됩니다.</p>
+      </div>
+    </div>
+
+    <!-- 대시보드 -->
+    <div class="app" id="app" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">🏢</span>
+          <span class="brand-text">
+            <strong>AI 비서실</strong>
+            <small>웹 · 메타 뮤즈 · 피클 AI</small>
+          </span>
+        </div>
+        <div class="who">
+          <span class="who-email" id="who-email"></span>
+          <button class="ghost-btn" id="logout-btn" type="button">로그아웃</button>
+        </div>
+      </header>
+
+      <p class="preview-banner" id="preview-banner" hidden>
+        🔍 미리보기 모드 · 아래 대화는 <strong>예시 데이터</strong>예요 (실제 전송 없음)
+      </p>
+
+      <nav class="tabs" role="tablist" aria-label="화면 전환">
+        <button class="tab is-active" id="tab-desk" data-tab="desk" role="tab" aria-selected="true" aria-controls="panel-desk" type="button">
+          🗂️ 비서실 지시
+        </button>
+        <button class="tab" id="tab-room" data-tab="room" role="tab" aria-selected="false" aria-controls="panel-room" type="button">
+          💬 에이전트 채팅방
+        </button>
+      </nav>
+
+      <main class="panels">
+        <!-- 탭 1: 비서실 지시 -->
+        <section class="panel" id="panel-desk" role="tabpanel" aria-labelledby="tab-desk">
+          <div class="panel-head">
+            <p class="lede">한 번만 물어볼 상대를 고르고 지시를 보내면, 답변이 오는 대로 여기에 붙어요.</p>
+            <div class="target-picker" id="target-picker" role="radiogroup" aria-label="질문 대상">
+              <button class="target is-active" data-target="muse" role="radio" aria-checked="true" type="button">
+                <span class="avatar lav" aria-hidden="true">🎼</span>
+                <span class="target-body">
+                  <strong>메타 뮤즈</strong>
+                  <small>기획 · 정리 담당</small>
+                </span>
+              </button>
+              <button class="target" data-target="pickle" role="radio" aria-checked="false" type="button">
+                <span class="avatar mint" aria-hidden="true">🥒</span>
+                <span class="target-body">
+                  <strong>피클 AI</strong>
+                  <small>실행 · 대행 담당</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <ul class="chat" id="desk-list" aria-live="polite"></ul>
+          <p class="status" id="desk-status">25초마다 새 답변을 확인해요</p>
+
+          <form class="composer" id="desk-form" autocomplete="off">
+            <label class="sr-only" for="desk-input">메타 뮤즈 또는 피클 AI에게 보낼 질문</label>
+            <div class="composer-row">
+              <textarea id="desk-input" rows="1" maxlength="4000" placeholder="메타 뮤즈에게 한 번 물어볼 내용을 입력하세요"></textarea>
+              <button class="send" id="desk-send" type="submit">보내기</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 탭 2: 에이전트 채팅방 -->
+        <section class="panel" id="panel-room" role="tabpanel" aria-labelledby="tab-room" hidden>
+          <div class="panel-head">
+            <p class="lede">세 사람이 같은 방에서 이야기해요. 자동 회의를 켜면 뮤즈 ↔ 피클이 번갈아 답해요.</p>
+            <div class="room-tools">
+              <span class="sync" id="room-sync">28초마다 동기화</span>
+              <button class="ghost-btn" id="tidy-btn" type="button">🧹 정리</button>
+              <button class="ghost-btn" id="undo-btn" type="button" disabled>↩️ 되돌리기</button>
+            </div>
+          </div>
+
+          <ul class="chat" id="room-list" aria-live="polite"></ul>
+          <p class="status" id="room-status"></p>
+
+          <form class="composer" id="room-form" autocomplete="off">
+            <div class="composer-top">
+              <div class="mode-toggle" id="mode-toggle" role="group" aria-label="보내기 방식">
+                <button class="mode is-active" data-mode="single" type="button" aria-pressed="true">💬 1회 질문</button>
+                <button class="mode" data-mode="meeting" type="button" aria-pressed="false">🤝 자동 회의</button>
+              </div>
+              <div class="pills" id="turn-pills" role="group" aria-label="회의 턴 수" hidden>
+                <button class="pill is-active" data-turns="4" type="button" aria-pressed="true">4턴</button>
+                <button class="pill" data-turns="6" type="button" aria-pressed="false">6턴</button>
+                <button class="pill" data-turns="8" type="button" aria-pressed="false">8턴</button>
+              </div>
+            </div>
+            <div class="composer-row">
+              <label class="sr-only" for="room-input">대화방에 보낼 메시지</label>
+              <textarea id="room-input" rows="1" maxlength="4000"></textarea>
+              <button class="send" id="room-send" type="submit">보내기</button>
+            </div>
+            <p class="hint" id="room-hint"></p>
+            <p class="notice" id="room-notice" role="status" hidden></p>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js" defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </body>
+</html>
