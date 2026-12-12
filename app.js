@@ -495,17 +495,15 @@
       node.textContent = text;
       return;
     }
-    if (state.preview) {
-      node.textContent = "미리보기 · 25초마다 새 답변을 확인하는 화면이에요";
-      return;
-    }
     const waiting = pendingOf(state.deskItems);
     if (waiting.length) {
       const who = partyOf(waiting[waiting.length - 1].source).name;
       node.textContent = "🕒 다음 답변을 기다려요 · " + who + " · 25초마다 확인";
     } else {
-      node.textContent = "25초마다 새 답변을 확인해요" + (state.lastDeskSync ? " · 마지막 확인 " + state.lastDeskSync : "");
+      node.textContent =
+        "25초마다 새 답변을 확인해요" + (state.lastDeskSync ? " · 마지막 확인 " + state.lastDeskSync : "");
     }
+    if (state.preview) node.textContent += " · 미리보기";
   }
 
   // 화면에 띄운 답변은 즉시 확인 처리
@@ -592,10 +590,6 @@
       node.textContent = text;
       return;
     }
-    if (state.preview) {
-      node.textContent = "미리보기 · 28초마다 피드를 동기화하는 화면이에요";
-      return;
-    }
     const waiting = pendingOf(state.roomItems);
     if (waiting.length) {
       const next = waiting[waiting.length - 1];
@@ -611,6 +605,7 @@
     } else {
       node.textContent = "서버 기록은 그대로예요 · 정리·되돌리기는 이 화면에서만 동작해요";
     }
+    if (state.preview) node.textContent += " · 미리보기";
   }
 
   async function sendRoom() {
