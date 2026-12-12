@@ -699,16 +699,11 @@
     const input = $("room-input");
     const hint = $("room-hint");
     if (meeting) {
-      input.placeholder =
-        "회의 주제를 입력하세요 · " + state.turns + "턴 동안 뮤즈 ↔ 피클이 번갈아 답해요";
+      input.placeholder = state.turns + "턴 회의 주제를 입력하세요";
       hint.textContent =
-        "🤝 자동 회의 " +
-        state.turns +
-        "턴 · 메타 뮤즈가 시작하고 피클 AI와 번갈아 답해요 (총 " +
-        state.turns +
-        "번)";
+        "🤝 자동 회의 " + state.turns + "턴 · 메타 뮤즈가 시작해 피클 AI와 번갈아 답해요";
     } else {
-      input.placeholder = "메타 뮤즈에게 한 번 물어볼 내용을 입력하세요";
+      input.placeholder = "메타 뮤즈에게 한 번 물어볼 내용";
       hint.textContent = "💬 1회 질문 · 메타 뮤즈가 한 번 답해요";
     }
   }
@@ -890,9 +885,7 @@
           button.setAttribute("aria-checked", String(on));
         });
       $("desk-input").placeholder =
-        state.target === "pickle"
-          ? "피클 AI에게 한 번 물어볼 내용을 입력하세요"
-          : "메타 뮤즈에게 한 번 물어볼 내용을 입력하세요";
+        state.target === "pickle" ? "피클 AI에게 물어볼 내용" : "메타 뮤즈에게 물어볼 내용";
       return;
     }
     const mode = event.target.closest(".mode");
