@@ -853,7 +853,8 @@
   /* ------------------------------------------------------------------ 부팅 */
   function boot() {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("preview") === "1") {
+    // 미리보기: ?preview=1 또는 #preview (서버 없이 화면만 확인)
+    if (params.get("preview") === "1" || /^#(preview|demo)$/.test(String(window.location.hash || ""))) {
       startPreview();
       return;
     }

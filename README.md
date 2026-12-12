@@ -84,7 +84,7 @@ window.AI_OFFICE_CONFIG = {
 - 모든 회의 메시지에는 `회의 n/N` 배지가 붙고, 대기 중인 턴이 있으면 상태줄에 **`다음 답변을 기다려요`**가 표시됩니다.
 
 ### 미리보기(디자인 확인용)
-`https://yoonpeople.github.io/ai-office-web/?preview=1`
+`https://yoonpeople.github.io/ai-office-web/?preview=1` (또는 주소 끝에 `#preview`)
 
 - 서버 없이 화면만 보는 모드입니다. 예시 데이터로 두 탭·회의 배지·정리를 확인할 수 있고, 전송은 되지 않습니다.
   배너에 "미리보기 · 예시 데이터"라고 표시됩니다.
